@@ -15,11 +15,12 @@ import shutil
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET_KEY', 'change-this-in-production')
 
-# Use system's Downloads directory
-DOWNLOADS_FOLDER = os.path.join(os.path.expanduser('~'), 'Downloads')
-DOWNLOAD_DIR = os.path.join(DOWNLOADS_FOLDER, 'SocialMediaDownloads')
-if not os.path.exists(DOWNLOAD_DIR):
-    os.makedirs(DOWNLOAD_DIR)
+# Use a writable download directory in all environments.
+DOWNLOAD_DIR = os.environ.get(
+    'DOWNLOAD_DIR',
+    os.path.join(tempfile.gettempdir(), 'SocialMediaDownloads')
+)
+os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
 class UniversalDownloader:
     def __init__(self):
@@ -502,12 +503,14 @@ def clear_downloads():
         return jsonify({'status': 'error', 'message': f'Error clearing downloads: {str(e)}'})
 
 if __name__ == '__main__':
+    host = os.environ.get('FLASK_HOST', '0.0.0.0')
+    port = int(os.environ.get('FLASK_PORT', '5000'))
     print("=" * 60)
     print("UNIVERSAL SOCIAL MEDIA DOWNLOADER")
     print("=" * 60)
     print("Starting server...")
     print("Supported platforms: YouTube, Instagram, TikTok, Twitter/X, Facebook, Reddit, and more!")
     print("Features: Stories, Reels, Posts, Videos, Bulk downloads")
-    print("Server running on: http://localhost:5000")
+    print(f"Server running on: http://{host}:{port}")
     print("=" * 60)
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    app.run(debug=True, host=host, port=port)
