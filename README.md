@@ -7,7 +7,7 @@ A powerful, elegant web application for downloading content from multiple social
 ## ✨ Key Features
 
 - 🎯 **Auto-Platform Detection** - Automatically identifies the platform from URL
-- 🌐 **Multi-Platform Support** - Download from 10+ social media platforms
+- 🌐 **Multi-Platform Support** - Download from multiple social media platforms
 - 📦 **Bulk Downloads** - Process multiple URLs simultaneously
 - 🎨 **Beautiful Dark UI** - Modern, responsive interface with smooth animations
 - 📂 **File Management** - Browse, view, and manage downloaded content
